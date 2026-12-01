@@ -14,6 +14,7 @@ const Footer = () => {
                 <FooterSocialButton title={"Linkedin"} link={LINKEDIN_LINK}/>
                 <FooterSocialButton title={"Telegram"} link={TELEGRAM_LINK}/>
                 <CvButton/>
+                
             </div>
         </div>
     );
