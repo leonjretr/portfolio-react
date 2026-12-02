@@ -31,12 +31,14 @@ const HamburgerMenu = () => {
                 animate={{height: 'auto', opacity: 1}}
                 exit={{height: 0, opacity: 0}}
                 transition={{duration: 0.2, ease: 'easeInOut'}}
-                className="flex w-full flex-col items-start justify-start py-2 text-left text-sm font-poppinsFont">
-                {MENU_ITEMS.map((item, index) => (
-                    <HamburgerMenuButtons key={item.link} text={item.text} sectionLink={item.link} index={index}/>
-                ))}
-                <div className={"pt-3"}>
-                    <CvButton/>
+                className="flex w-full items-start justify-between py-2 text-left text-sm font-poppinsFont">
+                <div className="flex flex-col items-start">
+                    {MENU_ITEMS.map((item, index) => (
+                        <HamburgerMenuButtons key={item.link} text={item.text} sectionLink={item.link} index={index}/>
+                    ))}
+                </div>
+                <div className="pt-1">
+                    <CvButton variant="menu"/>
                 </div>
             </motion.div>
         </motion.div>
