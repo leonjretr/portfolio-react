@@ -1,5 +1,4 @@
 import {Variants} from "framer-motion";
-import {MENU_DIAGONAL} from "./menu.ts";
 
 export const FILM_DEVELOP = {
     NEGATIVE: "invert(1) sepia(0.5) contrast(0.75) saturate(0.4)",
@@ -20,14 +19,4 @@ export const FILM_DEVELOP_VARIANTS: Variants = {
         filter: FILM_DEVELOP.POSITIVE,
         transition: {duration: FILM_DEVELOP.DURATION, ease: FILM_DEVELOP.EASE},
     },
-};
-
-export const DIAGONAL_STEP_VARIANTS: Variants = {
-    hidden: {opacity: 0, x: -MENU_DIAGONAL.OFFSET, y: -MENU_DIAGONAL.OFFSET},
-    visible: (step: number) => ({
-        opacity: 1,
-        x: 0,
-        y: 0,
-        transition: {duration: MENU_DIAGONAL.DURATION, delay: step * MENU_DIAGONAL.STAGGER},
-    }),
 };
