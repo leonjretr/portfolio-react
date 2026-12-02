@@ -1,10 +1,8 @@
 import HamburgerMenuButtons from "./HamburgerMenuButtons.tsx";
-import {DiagonalStep} from "./DiagonalStep.tsx";
 import {CvButton} from "../buttons/CvButton.tsx";
 import {motion} from "framer-motion";
 import HamburgerStore from "../../stores/HamburgerStore.ts";
 import useIsScrolledPastHero from "../scroll/useIsScrolledPastHero.ts";
-import {MENU_ITEMS} from "../../config/menu.ts";
 
 const HamburgerMenu = () => {
     const isScrolled = useIsScrolledPastHero();
@@ -15,7 +13,13 @@ const HamburgerMenu = () => {
         exit: {opacity: 0}
     };
 
-    const stepCount = MENU_ITEMS.length + 1;
+    const MenuButtons = [
+        {text: "home", link: "home"},
+        {text: "projects", link: "projects"},
+        {text: "biography", link: "about"},
+        {text: "gallery", link: "/blog"},
+        {text: "get in touch", link: "contact"},
+    ];
 
     return (
         <motion.div
@@ -34,15 +38,13 @@ const HamburgerMenu = () => {
                 animate={{height: 'auto', opacity: 1}}
                 exit={{height: 0, opacity: 0}}
                 transition={{duration: 0.2, ease: 'easeInOut'}}
-                className="flex w-full flex-col text-sm font-poppinsFont">
-                {MENU_ITEMS.map((item, index) => (
-                    <DiagonalStep key={item.link} step={index} total={stepCount}>
-                        <HamburgerMenuButtons text={item.text} sectionLink={item.link}/>
-                    </DiagonalStep>
+                className="flex flex-col items-center justify-start text-left text-sm font-poppinsFont">
+                {MenuButtons.map((button) => (
+                    <HamburgerMenuButtons key={button.link} text={button.text} sectionLink={button.link}/>
                 ))}
-                <DiagonalStep step={MENU_ITEMS.length} total={stepCount}>
+                <div className={"pt-2"}>
                     <CvButton/>
-                </DiagonalStep>
+                </div>
             </motion.div>
         </motion.div>
     );

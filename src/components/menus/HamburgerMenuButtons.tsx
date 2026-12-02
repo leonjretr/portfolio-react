@@ -15,6 +15,12 @@ const HamburgerMenuButtons: FC<HamburgerMenuButtonProps> = ({sectionLink, text})
     const goTo = useNavigate();
     const {pathname} = useLocation();
 
+    const itemVariants = {
+        hidden: {opacity: 0, y: -20},
+        visible: {opacity: 1, y: 0},
+        exit: {opacity: 0, y: -20},
+    };
+
     const isRoute = sectionLink.startsWith(ROUTES.HOME);
 
     const butClick = () => {
@@ -36,6 +42,11 @@ const HamburgerMenuButtons: FC<HamburgerMenuButtonProps> = ({sectionLink, text})
         <motion.button
             whileHover={{scale: 1.1}}
             whileTap={{scale: 0.95}}
+            initial={"hidden"}
+            animate={"visible"}
+            exit={"exit"}
+            variants={itemVariants}
+            transition={{duration: 0.3}}
             className="p-1 hover:dark:text-neutral-200 hover:dark:bg-bgDarkColor hover:bg-gray-200 rounded-lg"
             onClick={butClick}>{text}
         </motion.button>
