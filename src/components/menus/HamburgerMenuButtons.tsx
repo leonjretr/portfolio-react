@@ -4,13 +4,16 @@ import {FC} from "react";
 import {motion} from "framer-motion";
 import {useLocation, useNavigate} from "react-router";
 import HamburgerStore from "../../stores/HamburgerStore.ts";
+import {MENU_ANIMATION} from "../../config/menu.ts";
+import {formatMenuIndex} from "../../utils";
 
 interface HamburgerMenuButtonProps {
     text: string;
     sectionLink: string;
+    index: number;
 }
 
-const HamburgerMenuButtons: FC<HamburgerMenuButtonProps> = ({sectionLink, text}) => {
+const HamburgerMenuButtons: FC<HamburgerMenuButtonProps> = ({sectionLink, text, index}) => {
     const navigateToSection = useSectionNavigate();
     const goTo = useNavigate();
     const {pathname} = useLocation();
@@ -46,9 +49,13 @@ const HamburgerMenuButtons: FC<HamburgerMenuButtonProps> = ({sectionLink, text})
             animate={"visible"}
             exit={"exit"}
             variants={itemVariants}
-            transition={{duration: 0.3}}
-            className="p-1 hover:dark:text-neutral-200 hover:dark:bg-bgDarkColor hover:bg-gray-200 rounded-lg"
-            onClick={butClick}>{text}
+            transition={{duration: MENU_ANIMATION.DURATION, delay: index * MENU_ANIMATION.STAGGER}}
+            className="group flex items-baseline gap-3 py-1 origin-left text-lg transition-colors hover:text-greenNew"
+            onClick={butClick}>
+            <span className="font-terminalFont text-xs opacity-50 transition-opacity group-hover:opacity-100">
+                {formatMenuIndex(index)}
+            </span>
+            {text}
         </motion.button>
     );
 };
