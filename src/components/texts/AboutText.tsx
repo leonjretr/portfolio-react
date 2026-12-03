@@ -1,4 +1,5 @@
 import Popover from "../popover/Popover.tsx";
+import {CV} from "../../config/cv.ts";
 
 const linkClass =
     "underline text-greenDark dark:text-greenNew hover:no-underline cursor-pointer";
@@ -50,6 +51,12 @@ const AboutText = () => {
                     My main focus is React and all frameworks on its base, as well as getting deeper into
                     back-end development, and I would be enormously happy for the opportunity to grow in this direction on
                     a challenging project that will allow me to expand my professional horizons.
+                </div>
+                <div>
+                    If you would like the whole story on a single page, feel free to <a
+                    href={CV.PATH}
+                    download
+                    className={linkClass}>grab my CV</a>.
                 </div>
             </div>
         </div>
