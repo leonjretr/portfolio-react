@@ -34,7 +34,7 @@ const Header = () => {
                     <div className={"flex items-center gap-x-2"}>
                         <NavButton text={"get in touch"} sectionLink={"contact"}/>
                         <span className={"opacity-50"}>/</span>
-                        <CvButton variant="header" transparent={!isScrolled}/>
+                        <CvButton variant="header"/>
                     </div>
                     <ThemeToggle transparent={!isScrolled}/>
                 </div>
