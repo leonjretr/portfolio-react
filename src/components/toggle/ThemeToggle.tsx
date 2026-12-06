@@ -11,8 +11,8 @@ const ThemeToggle = ({transparent = false}: ThemeToggleProps) => {
     const {theme, toggleTheme} = useTheme();
 
     return (
-        <div className="">
-            <label className="inline-flex items-center cursor-pointer">
+        <div className="flex">
+            <label className="flex items-center cursor-pointer">
                 <input type="checkbox"
                        className="sr-only"
                        checked={theme === "dark"}
